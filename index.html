@@ -75,8 +75,7 @@ a{color:var(--accent)}
 .n3 span,.t3 span{position:absolute;white-space:nowrap;font-weight:700;text-shadow:0 0 3px var(--m-land),0 0 3px var(--m-land),0 0 7px var(--m-land),0 0 7px var(--m-land)}
 .n3 span{transform:translate(-50%,-150%);color:var(--m-lm);font-size:.72rem}
 .t3{z-index:2}
-.t3 span{transform:translate(22px,-39px);color:var(--ink);font-size:.92rem}
-.t3.l span{transform:translate(calc(-100% - 22px),-39px)}
+.t3 span{transform:translate(-50%,-68px);color:var(--ink);font-size:.92rem}
 .me3{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--m-me);border:2.5px solid #fff;box-shadow:0 0 0 8px rgba(106,169,255,.2)}
 .modes{position:absolute;left:10px;top:10px;display:flex;gap:6px}
 .pill{height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 .88rem var(--font);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap}
@@ -921,7 +920,7 @@ function place3(){
     if(l.lm){l.q=q;lms.push(l);continue}
     l.el.style.display="";l.el.style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px)";
     if(l.pin)boxes.push([q[0]-14,q[1]-44,28,46]);
-    if(l.nm)l.el.classList.toggle("l",q[0]>W-250);
+    if(l.nm){if(V3.fly)l.el.style.display="none";else boxes.push([q[0]-110,q[1]-70,220,24])}
   }
   boxes.push([0,0,200,54],[W-56,0,56,290]);
   lms.sort((a,b)=>a.q[2]-b.q[2]).forEach(l=>{const q=l.q,bx=[q[0]-l.w/2-4,q[1]-30,l.w+8,22];
@@ -931,7 +930,7 @@ function place3(){
 }
 function req(){if(!V3.raf&&V3.on)V3.raf=requestAnimationFrame(tick3)}
 function tick3(now){
-  V3.raf=0;if(!V3.on)return;let more=false;const dt=V3.last?Math.min(60,now-V3.last):16;
+  V3.raf=0;if(!V3.on)return;let more=false;const dt=V3.last?Math.min(250,now-V3.last):16;
   if(V3.fly)more=flyStep(dt);
   else if(V3.anim){const a=V3.anim;if(!a.t0)a.t0=now;const k=Math.min(1,(now-a.t0)/a.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     for(const q in a.t)V3.cam[q]=a.f[q]+(a.t[q]-a.f[q])*e;if(k<1)more=true;else V3.anim=null}
