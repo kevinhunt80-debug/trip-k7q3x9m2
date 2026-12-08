@@ -1,6 +1,6 @@
 // Keeps the trip map working with no signal: the page and its fonts are stored on the phone after the first visit.
-const CACHE="nyc-trip-v1";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png"])).then(()=>self.skipWaiting()))});
+const CACHE="nyc-trip-v2";
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png"].map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
